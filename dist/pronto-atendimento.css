@@ -1,0 +1,168 @@
+.painel-triagem {
+  margin-top: 24px;
+  padding: 20px;
+}
+
+body[data-tela="pronto-atendimento"] .atendimento {
+  border-radius: 28px;
+}
+
+.triagem {
+  width: min(100%, 448px);
+  display: grid;
+  gap: 16px;
+  margin-inline: auto;
+}
+
+.etiqueta-triagem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ff6900;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.etiqueta-triagem span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #ffedd4;
+}
+
+.triagem h2 {
+  color: #101828;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.triagem h2:focus {
+  outline: none;
+}
+
+.acoes-triagem {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.acoes-triagem button {
+  min-height: 48px;
+  padding: 8px;
+  background: white;
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  color: #99a1af;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.acoes-triagem .botao-triagem {
+  background: #fb2c36;
+  color: white;
+  border-color: transparent;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.triagem:not([data-etapa="febre"], [data-etapa="dores"]) .botao-triagem {
+  box-shadow: 0 6px 12px #ffc9c9;
+}
+
+.pular-triagem {
+  min-height: 44px;
+  color: #6a7282;
+  font-weight: 700;
+}
+
+.triagem:is([data-etapa="febre"], [data-etapa="dores"]) .pular-triagem {
+  min-height: 48px;
+}
+
+.triagem:is([data-etapa="medicamentos"], [data-etapa="detalheMedicamentos"]) .pular-triagem {
+  margin-top: 6px;
+}
+
+.detalhe-triagem {
+  display: grid;
+  gap: 16px;
+}
+
+.detalhe-triagem textarea {
+  width: 100%;
+  min-height: 128px;
+  resize: vertical;
+  padding: 16px;
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  background: #f9fafb;
+  color: inherit;
+  font: 400 16px/24px Inter, sans-serif;
+}
+
+.detalhe-triagem textarea::placeholder {
+  color: #36415380;
+}
+
+.revisao-triagem {
+  gap: 0;
+}
+
+.revisao-triagem .etiqueta-triagem {
+  color: #fb2c36;
+  margin-bottom: 8px;
+}
+
+.revisao-triagem .etiqueta-triagem span {
+  background: #ffe2e2;
+}
+
+.resumo-triagem {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 32px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f9fafb;
+  overflow-wrap: anywhere;
+}
+
+.resumo-triagem dt,
+.resumo-triagem dd {
+  display: inline;
+  margin: 0;
+}
+
+.resumo-triagem dt {
+  color: #364153;
+  font-weight: 700;
+}
+
+.resumo-triagem dd {
+  color: #0a0a0a;
+  font-weight: 400;
+}
+
+.revisao-triagem .acoes-triagem button {
+  min-height: 46px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.revisao-triagem [data-acao="editar"] {
+  color: #6a7282;
+}
+
+@media (max-width: 560px) {
+  .triagem h2 {
+    font-size: 21px;
+    line-height: 28px;
+  }
+}
