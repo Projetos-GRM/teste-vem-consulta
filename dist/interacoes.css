@@ -1,0 +1,162 @@
+:is(a[href], button:enabled, .escolher-profissional) {
+  transition: filter 150ms ease-out, scale 110ms ease-out, background-color 150ms ease-out,
+    border-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+:is(input:enabled, select:enabled, textarea:enabled, .buscar) {
+  transition: box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+
+:is(select:enabled, input:is([type="checkbox"], [type="radio"]):enabled) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  :is(a[href], button:enabled):hover {
+    filter: var(--brilho-hover, brightness(.94));
+  }
+
+  :is(.mes button:enabled, .escolher-profissional):hover {
+    background-color: #f5eaf9;
+    border-radius: 12px;
+  }
+
+  :is(input:enabled, select:enabled, textarea:enabled):hover:not(:focus),
+  .buscar:hover:not(:focus-within) {
+    box-shadow: inset 0 0 0 1px #8000ab45;
+  }
+}
+
+:is(a[href], button:enabled, .escolher-profissional):active {
+  filter: var(--brilho-pressionado, brightness(.87));
+  scale: var(--escala-pressionada, .98);
+}
+
+:is(input:enabled, select:enabled, textarea:enabled):is(:active, :focus),
+.buscar:focus-within {
+  box-shadow: inset 0 0 0 1px #8000ab80;
+}
+
+.buscar input:is(:hover, :active, :focus) {
+  box-shadow: none;
+}
+
+/* Cores das variantes de interação do Figma. */
+:is(.servico, .atendimento, .acoes-triagem button, .acao-acesso, .acao-acesso-secundaria,
+    .link-acesso, .pular-triagem, .campo-cupom button, .voltar a, .dias button, .horas button,
+    .cartao-agendamento, button[data-metodo], button[data-cartao]) {
+  --brilho-hover: none;
+  --brilho-pressionado: none;
+  --escala-pressionada: 1;
+}
+
+.cor0 { --borda-interativa: #f87171; }
+.cor1 { --borda-interativa: #60a5fa; }
+.cor2 { --borda-interativa: #34d399; }
+.cor3 { --borda-interativa: #f472b6; }
+
+.servico .seta img { grid-area: 1 / 1; }
+.servico .seta img:not(:first-child) { opacity: 0; }
+:is(.servico, .atendimento) :is(.seta, .simbolo) { transition: background-color 150ms ease-out; }
+
+aside > .cartao-agendamento {
+  border: 1px solid #e5e7eb;
+  padding: 19px;
+}
+
+aside > .especialidade-atual.cartao-agendamento {
+  border-color: transparent;
+}
+
+.cartao-agendamento .seta-agendamento {
+  box-shadow: none;
+  transition: background-color 150ms ease-out;
+}
+
+.seta-agendamento img { grid-area: 1 / 1; }
+.seta-agendamento img:first-child { opacity: calc(1 - var(--seta-realce, 0)); }
+.seta-agendamento img:last-child { opacity: var(--seta-realce, 0); }
+
+.acoes-triagem button:not(.botao-triagem) {
+  border-color: #e2e4e9;
+  color: #666;
+}
+
+.metodos-pagamento button[aria-pressed="true"],
+.cartoes-pagamento button[aria-pressed="true"] {
+  background: #f2ecf9;
+}
+
+@media (hover: hover) {
+  a:is(.servico, .atendimento):hover { border-color: var(--borda-interativa); }
+  a:is(.servico, .atendimento):hover .seta { background: var(--borda-interativa); }
+  a.servico:hover .seta img:first-child { opacity: 0; }
+  a.servico:hover .seta img:nth-child(2) { opacity: 1; }
+  a.atendimento:hover .seta img { filter: brightness(0) invert(1); }
+
+  .acoes-triagem .botao-triagem:hover { background: #d7040e; }
+  .acoes-triagem button:not(.botao-triagem):hover { background: #f1f2f4; }
+  .acao-acesso:enabled:hover,
+  .campo-cupom button:not(.remover-cupom):enabled:hover { background: #67319b; }
+  .voltar a:hover,
+  .campo-cupom .remover-cupom:hover { background: #fcf5ff; }
+  :is(.acao-acesso-secundaria, .link-acesso, .pular-triagem):hover { color: #5a2b88; }
+  .dias button[aria-pressed="false"]:hover { border-color: var(--cor-dia); }
+  .horas button:hover { background: #fdf5ff; }
+  :is(.metodos-pagamento, .cartoes-pagamento) button:hover {
+    border-color: #7e3cbe;
+    box-shadow: inset 0 0 0 1px #7e3cbe;
+  }
+  aside > .cartao-agendamento:hover {
+    background: #fefaff;
+    border-color: #7e3cbe;
+    --seta-realce: 1;
+  }
+  .cartao-agendamento:hover .seta-agendamento {
+    background: #7e3cbe;
+  }
+}
+
+aside > .cartao-agendamento:active {
+  background: #fbebff;
+  border-color: #7e3cbe;
+  --seta-realce: 1;
+}
+
+.cartao-agendamento:active .seta-agendamento { background: #7e3cbe; }
+
+a:is(.servico, .atendimento):active { background: var(--borda); border-color: var(--borda-interativa); }
+a:is(.servico, .atendimento):active .seta { background: var(--borda-interativa); }
+a:is(.servico, .atendimento):active .simbolo { background: transparent; }
+a.servico:active .seta img:first-child { opacity: 0; }
+a.servico:active .seta img:nth-child(2) { opacity: 1; }
+a.servico.cor0:active .seta img:nth-child(2) { opacity: 0; }
+a.servico.cor0:active .seta img:nth-child(3) { opacity: 1; }
+a.atendimento:active .seta img { filter: brightness(0) invert(1); }
+
+.acoes-triagem .botao-triagem:active { background: #be040d; }
+.acoes-triagem button:not(.botao-triagem):active { background: #e2e4e9; }
+.acao-acesso:enabled:active,
+.campo-cupom button:not(.remover-cupom):enabled:active { background: #5a2b88; }
+.voltar a:active,
+.campo-cupom .remover-cupom:active { background: #faebff; }
+:is(.acao-acesso-secundaria, .link-acesso, .pular-triagem):active { color: #4d2574; }
+.dias button[data-dia]:active { background: var(--cor-dia); border-color: var(--cor-dia); color: white; }
+.horas button:active { background: #faebff; }
+:is(.metodos-pagamento, .cartoes-pagamento) button:active {
+  background: #f2ecf9;
+  border-color: #7e3cbe;
+  box-shadow: inset 0 0 0 1px #7e3cbe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, .escolher-profissional, .buscar),
+  :is(.servico, .atendimento) :is(.seta, .simbolo),
+  .cartao-agendamento .seta-agendamento {
+    transition: none;
+  }
+
+  :is(a[href], button:enabled, .escolher-profissional):active {
+    scale: none;
+  }
+}

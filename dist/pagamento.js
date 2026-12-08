@@ -51,11 +51,11 @@ function resumoPagamento(consulta) {
       <dl>${['Febre', 'Dores', 'Alergias', 'Medicamentos'].map((campo, i) =>
         `<div><dt>${campo}</dt><dd data-triagem-pagamento="${i}"></dd></div>`).join('')}</dl></section>`;
   }
-  return `<section class="painel resumo-pedido"><div class="resumo-consulta-titulo">
+  return `<a class="painel resumo-pedido cartao-agendamento" href="#${consulta.voltar}"><div class="resumo-consulta-titulo">
     <div><h2>${consulta.area}</h2><p>${dataConsulta(consulta, true)} • ${consulta.hora}</p></div>
-    <a href="#${consulta.voltar}" aria-label="Alterar agendamento">${icone('a4da0', 16)}</a></div>
-    <img class="linha-fina" src="assets/6d3aa.svg" alt="">
-    <div class="resumo-consulta-profissional">${retratoPagamento(consulta)}<div><h3>${consulta.nome}</h3><p>Perfil demonstrativo</p></div></div></section>`;
+    ${setaAgendamento()}</div>
+    <img class="linha-fina" src="assets/977fc.svg" alt="">
+    <div class="resumo-consulta-profissional">${retratoPagamento(consulta)}<div><h3>${consulta.nome}</h3><p>Perfil demonstrativo</p></div></div></a>`;
 }
 
 function atualizarBotaoPainel(rota) {

@@ -9,6 +9,7 @@ const formatoDia = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'lo
 const cupom = 'VEMCONSULTA2026';
 let aplicado = false;
 const icone = (id, tamanho) => `<img alt="" src="assets/${id}.svg" width="${tamanho}" height="${tamanho}">`;
+const setaAgendamento = () => `<span class="seta seta-agendamento">${icone('a4da0',16)}${icone('ee4cb',16)}</span>`;
 const limpar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 function tipoAtendimento(inicio, indice = 1) {
@@ -23,7 +24,9 @@ function inicio() {
     const rota = ['#pronto-atendimento', '#especialidade', '#telepsicologia'][i];
     const tag = rota ? 'a' : 'div';
     return `<${tag} ${rota ? `href="${rota}"` : ''} class="servico cor${i}">
-      <span class="linha"><span class="simbolo">${icone(simbolo,20)}</span><span class="seta">${icone(seta,16)}</span></span>
+      <span class="linha"><span class="simbolo">${icone(simbolo,20)}</span><span class="seta">
+        ${icone(seta,16)}${rota ? icone('8b11f',16) : ''}${i === 0 ? icone('e798d',16) : ''}
+      </span></span>
       <span class="rotulo"><b>${nome}</b><small>${descricao}</small></span></${tag}>`;
   }).join('') + '</section>';
 }
@@ -35,7 +38,7 @@ function etapas(atual = 0) {
 function resumo(medico, especialidade, telepsicologia = false, pagamento) {
   const desconto = aplicado;
   return `<aside>
-    ${pagamento ? pagamento.resumo : medico ? `<a class="painel especialidade-atual" href="#${telepsicologia ? 'telepsicologia' : 'especialidade'}">${especialidade}<span class="seta">${icone('a4da0',16)}</span></a>` : ''}
+    ${pagamento ? pagamento.resumo : medico ? `<a class="painel especialidade-atual cartao-agendamento" href="#${telepsicologia ? 'telepsicologia' : 'especialidade'}">${especialidade}${setaAgendamento()}</a>` : ''}
     <section class="painel resumo">
       <form id="form-cupom"><h2><label for="cupom">Cupom de desconto</label></h2>
       <div class="campo-cupom">
@@ -96,7 +99,7 @@ function cartao(p,i) {
       <p>${p.bio}</p></div>
     </div>
     <img class="linha-fina" src="assets/08de0.svg" alt="">
-    <div class="agenda"><div class="calendario">${calendario(p)}</div><div class="divisoria"><img src="assets/48c2e.svg" alt=""></div>
+    <div class="agenda"><div class="calendario">${calendario(p)}</div>
     <div class="horarios"><h3>Horários</h3><p>Escolha a hora da sua consulta.</p><div class="horas" aria-live="polite">${horarios(p)}</div></div></div>
   </article>`;
 }
