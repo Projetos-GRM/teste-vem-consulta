@@ -65,7 +65,7 @@ aside > .cartao-agendamento {
 }
 
 aside > .especialidade-atual.cartao-agendamento {
-  border-color: transparent;
+  border-color: var(--linha);
 }
 
 .cartao-agendamento .seta-agendamento {

@@ -1,8 +1,7 @@
 const servicos = [
-  ['Pronto Atendimento', 'Médico disponível agora', '3f96e', '2f765'],
-  ['Agendar Consulta', 'Escolha seu especialista', '894c5', 'c6fb3'],
-  ['Telepsicologia', 'Apoio emocional online', '2f70d', 'ed863'],
-  ['Nutricionista', 'Orientação alimentar', 'b4ea5', 'afed6']
+  ['Pronto atendimento', 'Médico disponível agora'],
+  ['Agendar consulta', 'Escolha seu especialista'],
+  ['Consulta com psicólogo', 'Apoio emocional online']
 ];
 const formatoMes = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
 const formatoDia = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' });
@@ -12,23 +11,28 @@ const icone = (id, tamanho) => `<img alt="" src="assets/${id}.svg" width="${tama
 const setaAgendamento = () => `<span class="seta seta-agendamento">${icone('a4da0',16)}${icone('ee4cb',16)}</span>`;
 const limpar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-function tipoAtendimento(inicio, indice = 1) {
-  const [nome, descricao, simbolo] = servicos[indice];
-  const trocar = ['69c83', 'f6107', 'a215b', '95a6e'][indice];
-  return inicio
-    ? `<button class="escolher" id="mostrar-servicos">Selecione um tipo de atendimento abaixo ${icone('7d6b9', 16)}</button>`
-    : `<a href="#inicio" class="atendimento cor${indice}"><span class="simbolo">${icone(simbolo,20)}</span><span class="rotulo"><b>${nome}</b><small>${descricao}</small></span><span class="seta">${icone(trocar,16)}</span></a>`;
+function tipoAtendimento(indice) {
+  const [nome, descricao] = servicos[indice];
+  return `<div class="cabecalho-servico cor${indice}">
+    <img src="assets/${servicosPagamento[indice]}.svg" alt="">
+    <div><h1>${nome}</h1><p>${descricao}</p></div>
+    <a href="/">Trocar atendimento</a>
+  </div>`;
 }
 function inicio() {
-  return '<section class="servicos painel" aria-label="Serviços">' + servicos.map(([nome, descricao, simbolo, seta], i) => {
-    const rota = ['#pronto-atendimento', '#especialidade', '#telepsicologia'][i];
-    const tag = rota ? 'a' : 'div';
-    return `<${tag} ${rota ? `href="${rota}"` : ''} class="servico cor${i}">
-      <span class="linha"><span class="simbolo">${icone(simbolo,20)}</span><span class="seta">
-        ${icone(seta,16)}${rota ? icone('8b11f',16) : ''}${i === 0 ? icone('e798d',16) : ''}
-      </span></span>
-      <span class="rotulo"><b>${nome}</b><small>${descricao}</small></span></${tag}>`;
-  }).join('') + '</section>';
+  const opcoes = [
+    ['pronto-atendimento', '3f96e', 'Pronto atendimento', 'Fale com um médico agora, sem precisar agendar.', 'Falar com médico'],
+    ['agendamento', '894c5', 'Agendar consulta', 'Escolha a especialidade, o dia e o horário da consulta.', 'Marcar consulta'],
+    ['telepsicologia', '2f70d', 'Consulta com psicólogo', 'Converse com um psicólogo online no horário que escolher.', 'Marcar sessão']
+  ];
+  return `<section aria-labelledby="orientacao">
+    <h2 id="orientacao">Escolha o tipo de atendimento</h2>
+    <div class="escolhas">${opcoes.map(([rota, simbolo, titulo, texto, acao], indice) => `
+      <a class="escolha cor${indice}" href="/${rota}">
+        <img src="assets/${simbolo}.svg" alt="">
+        <div><h3>${titulo}</h3><p>${texto}</p></div>
+        <span>${acao}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>`).join('')}</div></section>`;
 }
 function etapas(atual = 0) {
   return '<ol class="etapas" aria-label="Progresso">' + ['Agendamento','Acesso','Pagamento'].map((nome,i) =>
@@ -38,7 +42,7 @@ function etapas(atual = 0) {
 function resumo(medico, especialidade, telepsicologia = false, pagamento) {
   const desconto = aplicado;
   return `<aside>
-    ${pagamento ? pagamento.resumo : medico ? `<a class="painel especialidade-atual cartao-agendamento" href="#${telepsicologia ? 'telepsicologia' : 'especialidade'}">${especialidade}${setaAgendamento()}</a>` : ''}
+    ${pagamento ? pagamento.resumo : medico ? `<a class="painel especialidade-atual cartao-agendamento" data-etapa="${telepsicologia ? 'telepsicologia' : 'especialidade'}">${especialidade}${setaAgendamento()}</a>` : ''}
     <section class="painel resumo">
       <form id="form-cupom"><h2><label for="cupom">Cupom de desconto</label></h2>
       <div class="campo-cupom">
@@ -50,17 +54,58 @@ function resumo(medico, especialidade, telepsicologia = false, pagamento) {
         <button type="button" class="remover-cupom" ${desconto ? '' : 'hidden'}>Remover</button>
       </div></form>
       <img class="linha-fina" src="assets/29454.svg" alt="">
-      <div class="valores"><p>Valor da consulta <strong>R$ 109,90</strong></p>${desconto ? '<p>Cupom de desconto <strong class="desconto">R$ 20,00</strong></p>' : ''}</div>
+      <div class="valores"><p>Valor da consulta <strong>R$ 109,90</strong></p>${desconto ? '<p>Cupom de desconto <strong class="desconto">-R$ 20,00</strong></p>' : ''}</div>
       <img class="linha-fina" src="assets/29454.svg" alt="">
       <div class="total">Valor total<b>${desconto ? 'R$ 89,90' : 'R$ 109,90'}</b></div>
     </section>
-    <div class="painel voltar"><a href="#${pagamento ? pagamento.voltar : medico && !telepsicologia ? 'especialidade' : 'inicio'}">${icone('a5395',14)}${pagamento ? 'Voltar para agendamento' : telepsicologia ? 'Voltar para tipo' : 'Voltar'}</a></div>
+    <div class="painel voltar"><a data-etapa="${pagamento ? pagamento.voltar : medico && !telepsicologia ? 'especialidade' : 'inicio'}">${icone('a5395',14)}${pagamento ? 'Voltar para agendamento' : telepsicologia ? 'Voltar para tipo' : 'Voltar'}</a></div>
   </aside>`;
 }
-function listaEspecialidades(catalogo, rota) {
-  return '<div class="lista">' + catalogo.map(({id,nome,descricao}) =>
-    `<a class="opcao" href="#${rota}/${id}" data-busca="${nome} ${descricao}"><span><b>${nome}</b><small>${descricao}</small></span>${icone('2430f',20)}</a>`
-  ).join('') + '</div>';
+function opcoesEspecialidades(lote, rota) {
+  return lote.map(({id,nome,descricao}) =>
+    `<a class="opcao" href="${location.pathname}" data-etapa="${rota}/${id}"><span><b>${nome}</b><small>${descricao}</small></span><span aria-hidden="true" class="avancar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+    </span></a>`
+  ).join('');
+}
+
+let observadorLista;
+function iniciarLista(catalogo, rota) {
+  const lista = document.querySelector('.lista');
+  const busca = document.querySelector('.buscar input');
+  const vazio = document.querySelector('#vazio');
+  let resultados;
+  let exibidas;
+
+  function carregarLote() {
+    observadorLista?.disconnect();
+    const lote = resultados.slice(exibidas, observadorLista ? exibidas + 8 : resultados.length);
+    lista.insertAdjacentHTML('beforeend', opcoesEspecialidades(lote, rota));
+    exibidas += lote.length;
+    if (exibidas < resultados.length) observadorLista.observe(lista.lastElementChild);
+  }
+
+  if ('IntersectionObserver' in window) {
+    observadorLista = new IntersectionObserver(entradas => {
+      if (lista.isConnected && entradas.some(e => e.isIntersecting && e.target === lista.lastElementChild)) {
+        carregarLote();
+      }
+    });
+  }
+
+  function filtrar() {
+    const termo = limpar(busca.value);
+    const exata = catalogo.find(item => limpar(item.nome) === termo);
+    resultados = exata ? [exata] : catalogo.filter(item => limpar(item.nome + ' ' + item.descricao).includes(termo));
+    exibidas = 0;
+    lista.replaceChildren();
+    vazio.hidden = resultados.length > 0;
+    carregarLote();
+  }
+  busca.addEventListener('input', filtrar);
+  filtrar();
 }
 function calendario(p) {
   const [ano, mes] = p.meses[p.mes].split('-').map(Number);
@@ -131,9 +176,9 @@ function vincularAgenda(cartao, profissional, servico) {
       foto: profissional.foto,
       dia: profissional.dia,
       hora: horario.dataset.hora,
-      voltar: location.hash.slice(1)
+      voltar: history.state.etapa
     });
-    location.hash = `acesso/${servico}`;
+    irParaEtapa('acesso');
   });
 }
 function vincularCupom(form, aoAtualizar = () => {}) {
@@ -178,19 +223,37 @@ function vincularCupom(form, aoAtualizar = () => {}) {
   remover.addEventListener('click', () => atualizarCupom(false));
 }
 function renderizar() {
-  const [rota, id] = location.hash.slice(1).split('/');
+  observadorLista?.disconnect();
+  observadorLista = undefined;
+  const servicoAtual = location.pathname.split('/')[1];
+  const servicoValido = servicosPagamento.includes(servicoAtual);
+  const primeira = servicoAtual === 'agendamento' ? 'especialidade' : servicoAtual;
+  let etapa = history.state?.etapa || primeira;
+  // A seleção fica só em memória. Ao recarregar, nunca inventar uma consulta.
+  if (!servicoValido) {
+    etapa = 'inicio';
+    if (location.pathname !== '/' || location.hash) history.replaceState(null, '', '/');
+  } else if (etapa === 'conclusao') {
+    if (ultimaConsultaPaga?.servico !== servicoAtual) etapa = primeira;
+  } else if (['acesso', 'pagamento'].includes(etapa)) {
+    if (consultaEmPagamento?.servico !== servicoAtual) etapa = primeira;
+  }
+  if (!['acesso', 'pagamento'].includes(etapa)) consultaEmPagamento = undefined;
+  history.replaceState({ etapa }, '');
+  const [rota, especialidadeId] = etapa.split('/');
+  const id = ['acesso', 'pagamento', 'conclusao'].includes(rota) ? servicoAtual : especialidadeId;
   atualizarBotaoPainel(rota);
   if (rota === 'pagamento' || rota === 'conclusao') {
     renderizarPagamentoOuConclusao(rota, id);
     return;
   }
   if (rota === 'acesso') {
-    const servico = servicosPagamento.includes(id) ? id : 'agendamento';
+    const servico = id;
     document.title = 'Acesso | Vem Consulta';
     document.body.dataset.tela = 'acesso';
-    document.querySelector('#tipo').innerHTML = tipoAtendimento(false, servicosPagamento.indexOf(servico));
-    iniciarAcesso(document.querySelector('#fluxo'), consultaParaPagamento(servico).voltar, () => {
-      location.hash = `pagamento/${servico}`;
+    document.querySelector('#tipo').innerHTML = tipoAtendimento(servicosPagamento.indexOf(servico));
+    iniciarAcesso(document.querySelector('#fluxo'), consultaEmPagamento.voltar, () => {
+      irParaEtapa('pagamento');
     });
     return;
   }
@@ -198,7 +261,7 @@ function renderizar() {
   if (pronto) {
     document.title = 'Pronto Atendimento | Vem Consulta';
     document.body.dataset.tela = 'pronto-atendimento';
-    document.querySelector('#tipo').innerHTML = `<a href="#inicio" class="atendimento cor0"><span class="simbolo">${icone('156b8',20)}</span><span class="rotulo"><b>Pronto Atendimento</b><small>Médico disponível agora</small></span><span class="seta">${icone('69c83',16)}</span></a>`;
+    document.querySelector('#tipo').innerHTML = tipoAtendimento(0);
     const fluxo = document.querySelector('#fluxo');
     fluxo.innerHTML = `${etapas()}<section class="painel painel-triagem" aria-labelledby="titulo-triagem"></section>`;
     iniciarTriagem(fluxo.querySelector('.painel-triagem'));
@@ -216,18 +279,18 @@ function renderizar() {
   }) : [];
   document.title = (telepsicologia ? 'Telepsicologia' : principal ? 'Início' : medico ? 'Selecionar médico' : 'Selecionar especialidade') + ' | Vem Consulta';
   document.body.dataset.tela = principal ? 'inicio' : medico ? 'medico' : 'especialidade';
-  document.querySelector('#tipo').innerHTML = tipoAtendimento(principal, telepsicologia ? 2 : 1);
+  document.querySelector('#tipo').innerHTML = principal ? '' : tipoAtendimento(telepsicologia ? 2 : 1);
   document.querySelector('#fluxo').innerHTML = principal ? inicio() : `${etapas()}<div class="conteudo">${resumo(medico,nome,telepsicologia)}
     <section class="painel selecao"><div><h2>${medico ? 'Escolha o profissional' : 'Escolha a especialidade'}</h2>
     <p>${medico ? 'Selecione um dia e horário. Os perfis e horários são fictícios.' : 'Selecione uma área para ver os profissionais disponíveis.'}</p></div>
     <label class="buscar">${icone('1bc85',20)}<input type="search" aria-label="Buscar ${medico ? 'profissional' : 'especialidade'}" placeholder="Buscar ${medico ? 'profissional' : 'especialidade'}"></label>
-    ${medico ? profissionais.map(cartao).join('') : listaEspecialidades(catalogo, telepsicologia ? 'telepsicologia' : 'medico')}
+    ${medico ? profissionais.map(cartao).join('') : '<div class="lista"></div>'}
     <p id="vazio" role="status" hidden>Nenhum resultado encontrado.</p></section></div>`;
   document.querySelectorAll('.profissional').forEach((cartao, indice) => {
     vincularAgenda(cartao, profissionais[indice], telepsicologia ? 'telepsicologia' : 'agendamento');
   });
-  document.querySelector('#mostrar-servicos')?.addEventListener('click',()=>document.querySelector('.servicos a').focus());
-  document.querySelector('.buscar input')?.addEventListener('input', e => {
+  if (!principal && !medico) iniciarLista(catalogo, telepsicologia ? 'telepsicologia' : 'medico');
+  if (medico) document.querySelector('.buscar input').addEventListener('input', e => {
     const itens = [...document.querySelectorAll('[data-busca]')];
     itens.forEach(item => item.hidden = !limpar(item.dataset.busca).includes(limpar(e.target.value)));
     document.querySelector('#vazio').hidden = itens.some(item=>!item.hidden);
@@ -235,5 +298,31 @@ function renderizar() {
   const formCupom = document.querySelector('#form-cupom');
   if (formCupom) vincularCupom(formCupom);
 }
-window.addEventListener('hashchange',()=>{ renderizar(); window.scrollTo(0,0); });
-renderizar();
+function irParaEtapa(etapa, substituir = false) {
+  if (etapa === 'inicio') {
+    history.pushState({}, '', '/');
+    atualizarPagina();
+    return;
+  }
+  if (substituir) history.replaceState({ etapa }, '');
+  else history.pushState({ etapa }, '');
+  atualizarPagina();
+}
+
+function atualizarPagina() {
+  renderizar();
+  document.querySelectorAll('a[data-etapa]').forEach(link => {
+    link.href = link.dataset.etapa === 'inicio' ? '/' : location.pathname;
+  });
+  document.querySelector('main').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', evento => {
+  const link = evento.target.closest('a[data-etapa]');
+  if (!link || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+  evento.preventDefault();
+  irParaEtapa(link.dataset.etapa);
+});
+window.addEventListener('popstate', atualizarPagina);
+atualizarPagina();

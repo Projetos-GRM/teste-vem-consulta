@@ -1,4 +1,4 @@
-const servicosPagamento = ['pronto-atendimento', 'agendamento', 'telepsicologia', 'nutricionista'];
+const servicosPagamento = ['pronto-atendimento', 'agendamento', 'telepsicologia'];
 const consultasDemo = [];
 const codigoPixDemo = 'VEMCONSULTA-PIX-DEMO-SEM-VALOR';
 const cartoesDemo = [
@@ -12,23 +12,6 @@ let ultimaConsultaPaga;
 
 function prepararPagamento(servico, detalhes) {
   consultaEmPagamento = { servico, ...detalhes };
-}
-
-function consultaParaPagamento(servico) {
-  return consultaEmPagamento?.servico === servico ? consultaEmPagamento : consultaExemplo(servico);
-}
-
-function consultaExemplo(servico) {
-  if (servico === 'pronto-atendimento') {
-    return { servico, triagem: ['Não informado', 'Não informado', 'Não informado', 'Não informado'], voltar: servico };
-  }
-  const nutricionista = servico === 'nutricionista';
-  const amanha = new Date();
-  amanha.setDate(amanha.getDate() + 1);
-  return {
-    servico, nome: 'Dra. Carla Mendes', area: nutricionista ? 'Nutrição' : 'Neuropsicologia', foto: '6fa5e', hora: '15:00',
-    dia: chaveData(amanha), voltar: nutricionista ? 'inicio' : servico === 'telepsicologia' ? servico : 'especialidade'
-  };
 }
 
 function dataConsulta(consulta, comSemana = false) {
@@ -51,7 +34,7 @@ function resumoPagamento(consulta) {
       <dl>${['Febre', 'Dores', 'Alergias', 'Medicamentos'].map((campo, i) =>
         `<div><dt>${campo}</dt><dd data-triagem-pagamento="${i}"></dd></div>`).join('')}</dl></section>`;
   }
-  return `<a class="painel resumo-pedido cartao-agendamento" href="#${consulta.voltar}"><div class="resumo-consulta-titulo">
+  return `<a class="painel resumo-pedido cartao-agendamento" data-etapa="${consulta.voltar}"><div class="resumo-consulta-titulo">
     <div><h2>${consulta.area}</h2><p>${dataConsulta(consulta, true)} • ${consulta.hora}</p></div>
     ${setaAgendamento()}</div>
     <img class="linha-fina" src="assets/977fc.svg" alt="">
@@ -69,18 +52,14 @@ function atualizarBotaoPainel(rota) {
 function renderizarPagamentoOuConclusao(rota, id) {
   const servico = servicosPagamento.includes(id) ? id : 'agendamento';
   const fluxo = document.querySelector('#fluxo');
-  if (rota === 'conclusao' && ultimaConsultaPaga?.servico !== servico) {
-    location.replace(`#pagamento/${servico}`);
-    return;
-  }
   document.body.dataset.tela = rota;
   document.title = `${rota === 'pagamento' ? 'Pagamento' : 'Consulta confirmada'} | Vem Consulta`;
-  document.querySelector('#tipo').innerHTML = tipoAtendimento(false, servicosPagamento.indexOf(servico));
+  document.querySelector('#tipo').innerHTML = tipoAtendimento(servicosPagamento.indexOf(servico));
   if (rota === 'conclusao') {
     renderizarConclusao(fluxo, ultimaConsultaPaga);
     return;
   }
-  iniciarPagamento(fluxo, consultaParaPagamento(servico));
+  iniciarPagamento(fluxo, consultaEmPagamento);
 }
 
 function iniciarPagamento(fluxo, consulta) {
@@ -99,7 +78,10 @@ function iniciarPagamento(fluxo, consulta) {
     campo.textContent = consulta.triagem[campo.dataset.triagemPagamento];
   });
   const painel = fluxo.querySelector('.painel-pagamento');
-  vincularCupom(fluxo.querySelector('#form-cupom'), () => preencherParcelas(painel.querySelector('[name="parcelas"]')));
+  vincularCupom(fluxo.querySelector('#form-cupom'), () => {
+    preencherParcelas(painel.querySelector('[name="parcelas"]'));
+    painel.querySelector('.total-movel strong').textContent = moedaConsulta(precoConsulta());
+  });
 
   function preencherParcelas(campo) {
     if (!campo) return;
@@ -118,6 +100,9 @@ function iniciarPagamento(fluxo, consulta) {
   function renderPainel(foco) {
     painel.innerHTML = `<div><h2 id="titulo-pagamento" tabindex="-1">${novoCartao ? 'Cadastrar novo cartão' : 'Pagamento'}</h2>
       <p>${mensagem}</p></div>
+      <div class="total-movel"><span aria-live="polite">Total <strong>${moedaConsulta(precoConsulta())}</strong></span>
+        <button type="button" data-pagamento="resumo">Resumo e cupom</button>
+      </div>
       ${novoCartao ? formularioCartao() : `<div class="metodos-pagamento" role="group" aria-label="Forma de pagamento">
         <button type="button" data-metodo="cartao" aria-pressed="${metodo === 'cartao'}">
           ${icone('c558d', 40)}<span><b>Cartão de Crédito</b><small>Em até 3x</small></span>${icone(metodo === 'cartao' ? '7cfc2' : 'ef171', 16)}
@@ -136,11 +121,18 @@ function iniciarPagamento(fluxo, consulta) {
     ultimaConsultaPaga = { ...consulta, modo, parcelas, valor: precoConsulta() };
     consultasDemo.push(ultimaConsultaPaga);
     consultaEmPagamento = undefined;
-    location.replace(`#conclusao/${consulta.servico}`);
+    irParaEtapa('conclusao', true);
   }
 
   painel.addEventListener('click', async evento => {
     const alvo = evento.target.closest('button');
+    if (alvo?.dataset.pagamento === 'resumo') {
+      const resumoPedido = fluxo.querySelector('.resumo-pedido');
+      resumoPedido.tabIndex = -1;
+      resumoPedido.focus({ preventScroll: true });
+      resumoPedido.scrollIntoView({ block: 'start' });
+      return;
+    }
     if (!alvo) return;
     if (alvo.dataset.metodo) {
       metodo = alvo.dataset.metodo;

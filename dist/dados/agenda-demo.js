@@ -73,6 +73,34 @@ const especialidades = [
   }
 ];
 
+// Cada opção adicional inclui um perfil fictício com agenda própria.
+const especialidadesAdicionais = [
+  ['genetica-medica', 'Genética Médica', 'Doenças hereditárias e histórico familiar.', 'Bruna Moraes'],
+  ['geriatria', 'Geriatria', 'Saúde e autonomia da pessoa idosa.', 'Jorge Castro'],
+  ['ginecologia', 'Ginecologia', 'Saúde íntima, ciclo menstrual e menopausa.', 'Ana Viana'],
+  ['hematologia', 'Hematologia', 'Anemia e outras alterações do sangue.', 'Pedro Simões'],
+  ['infectologia', 'Infectologia', 'Avaliação e acompanhamento de infecções.', 'Lara Duarte'],
+  ['mastologia', 'Mastologia', 'Saúde das mamas e avaliação de exames.', 'Luana Martins'],
+  ['medicina-de-familia', 'Medicina de Família e Comunidade', 'Acompanhamento da saúde de toda a família.', 'Caio Valente'],
+  ['medicina-do-esporte', 'Medicina do Esporte', 'Saúde e prática de atividades físicas.', 'Igor Ferreira'],
+  ['medicina-do-sono', 'Medicina do Sono', 'Insônia, ronco e sono durante o dia.', 'Elisa Andrade'],
+  ['nefrologia', 'Nefrologia', 'Saúde dos rins e alterações nos exames de urina.', 'Otávio Teles'],
+  ['neurologia', 'Neurologia', 'Dores de cabeça, memória e sistema nervoso.', 'Lígia Matos'],
+  ['obstetricia', 'Obstetrícia', 'Acompanhamento da gestação e do pós-parto.', 'Marta Siqueira'],
+  ['oftalmologia', 'Oftalmologia', 'Saúde dos olhos e alterações da visão.', 'Fábio Santana'],
+  ['oncologia-clinica', 'Oncologia Clínica', 'Acompanhamento de pessoas com câncer.', 'Sofia Braga'],
+  ['ortopedia', 'Ortopedia e Traumatologia', 'Cuidados com ossos, articulações e músculos.', 'Caio Freitas'],
+  ['otorrinolaringologia', 'Otorrinolaringologia', 'Cuidados com ouvido, nariz e garganta.', 'Iara Monteiro'],
+  ['pediatria', 'Pediatria', 'Saúde e desenvolvimento de crianças e adolescentes.', 'Júlia Torres'],
+  ['pneumologia', 'Pneumologia', 'Tosse, asma e saúde dos pulmões.', 'Daniel Paiva'],
+  ['psiquiatria', 'Psiquiatria', 'Saúde mental, ansiedade e alterações de humor.', 'Laura Cunha'],
+  ['reumatologia', 'Reumatologia', 'Dores nas juntas e doenças autoimunes.', 'Rita Almeida'],
+  ['urologia', 'Urologia', 'Saúde da próstata, bexiga e vias urinárias.', 'Mateus Melo']
+];
+for (const [id, nome, descricao, profissional] of especialidadesAdicionais) {
+  especialidades.push({ id, nome, descricao, perfis: [[profissional, descricao]] });
+}
+
 const turnosDemo = [
   ['08:30', '09:00', '10:30'],
   ['10:00', '11:00', '11:30'],

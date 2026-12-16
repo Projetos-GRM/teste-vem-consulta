@@ -67,7 +67,7 @@ function iniciarAcesso(fluxo, voltar, concluir) {
           <div class="acoes-form-acesso">
             <button class="acao-acesso" type="submit" disabled>${acao}</button>
             ${tela === 'verificar'
-              ? `<a class="acao-acesso-secundaria" href="#${voltar}">Voltar para o agendamento</a>`
+              ? `<a class="acao-acesso-secundaria" href="${location.pathname}" data-etapa="${voltar}">Voltar para o agendamento</a>`
               : '<button type="button" class="acao-acesso-secundaria" data-acesso="outro">Acessar com outro CPF</button>'}
           </div>
         </form>

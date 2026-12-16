@@ -3,34 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
   <title>Agendamento | Vem Consulta</title>
   <link rel="stylesheet" href="agenda.css">
   <link rel="stylesheet" href="pronto-atendimento.css">
   <link rel="stylesheet" href="acesso.css">
   <link rel="stylesheet" href="pagamento.css">
-  <link rel="stylesheet" href="interacoes.css">
-  <script defer src="dados/agenda-demo.js"></script>
+  <link rel="stylesheet" href="interacoes.css?v=2">
+  <link rel="stylesheet" href="inicio.css">
+  <link rel="stylesheet" href="jornada.css?v=5">
+  <script defer src="dados/agenda-demo.js?v=2"></script>
   <script defer src="pronto-atendimento.js"></script>
   <script defer src="acesso.js"></script>
-  <script defer src="pagamento.js"></script>
-  <script defer src="agenda.js"></script>
+  <script defer src="pagamento.js?v=2"></script>
+  <script defer src="agenda.js?v=6"></script>
 </head>
 <body>
   <header><nav aria-label="Cabeçalho">
-    <a class="marca" href="#inicio" aria-label="Vem Consulta, início">
+    <a class="marca" href="/" aria-label="Vem Consulta, início">
       <img src="assets/646fd.svg" alt=""><img src="assets/af92b.svg" alt=""><img src="assets/69e50.svg" alt=""><span>consulta</span>
     </a>
-    <div class="conta"><span>Retornar para o site</span><span class="entrar">Entrar</span></div>
+    <div class="conta">
+      <a class="ajuda" href="https://wa.me/551151978737" target="_blank" rel="noopener noreferrer" aria-label="Ajuda pelo WhatsApp (abre em nova aba)">
+        <svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" d="M3.6 17a10 10 0 1 1 3.7 3.8L2 22Z"/>
+          <path d="M8 6.7c.5-.3 1.3-.3 1.5.2l1.1 2.6c.2.5-.4 1-1 1.7.9 1.7 2 2.5 3.7 3.2l1.2-1.4c.4-.3 2.9 1 3.2 1.3.3 1.7-1.2 3-3 2.9-3.6-.4-8-4.4-8.1-7.9 0-1 .6-2 1.4-2.6Z"/>
+        </svg>Ajuda<span>&nbsp;pelo WhatsApp</span>
+      </a>
+      <span class="entrar"></span>
+    </div>
   </nav></header>
-  <main>
-    <section class="abertura" aria-label="Tipo de atendimento">
-      <div class="banner">
-        <h1><span>Como podemos</span>Cuidar de você hoje?</h1>
-        <p>Escolha o tipo de atendimento e siga os próximos passos.</p>
-        <img src="assets/8430c.png" alt="">
+  <main tabindex="-1">
+    <section class="boas-vindas">
+      <h1>Como podemos<br><strong>cuidar de você?</strong></h1>
+      <p>Atendimento online, de onde você estiver.</p>
+      <div class="retrato"><img src="assets/8430c.png" alt="">
+        <svg viewBox="0 0 360 220" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="5">
+          <path stroke="#8646ce" d="M76 73 54 63m37-7L77 34m36 14-3-24"/>
+          <path stroke="#fff" d="M294 92c-49-35 10-56 3-16 20-37 51 5-3 16Z"/>
+        </svg>
       </div>
-      <div class="painel tipo"><h2>Tipo de atendimento</h2><div id="tipo"></div></div>
     </section>
+    <section id="tipo" aria-label="Tipo de atendimento"></section>
     <div id="fluxo"></div>
   </main>
 </body>

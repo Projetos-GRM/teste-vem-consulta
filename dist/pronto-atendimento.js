@@ -38,9 +38,6 @@ function iniciarTriagem(painel) {
     const pergunta = perguntasTriagem[etapa];
     const texto = pergunta?.placeholder;
     const titulo = revisao ? 'Confirmar solicitação' : pergunta.titulo;
-    const tipo = document.querySelector('#tipo');
-    tipo.querySelector('.simbolo').innerHTML = icone(revisao ? '642ed' : '156b8', 20);
-    tipo.querySelector('.seta').innerHTML = icone(revisao ? 'ac6d3' : '69c83', 16);
     painel.innerHTML = `
       <div class="triagem ${revisao ? 'revisao-triagem' : ''}" data-etapa="${etapa}">
         <div class="etiqueta-triagem">
@@ -122,7 +119,7 @@ function iniciarTriagem(painel) {
           triagem: [...painel.querySelectorAll('[data-resposta]')].map(campo => campo.textContent),
           voltar: 'pronto-atendimento'
         });
-        location.hash = 'acesso/pronto-atendimento';
+        irParaEtapa('acesso');
         break;
     }
   });

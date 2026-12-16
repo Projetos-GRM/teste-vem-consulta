@@ -3,5 +3,19 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/agendamento",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/telepsicologia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pronto-atendimento",
+      "destination": "/index.html"
+    }
+  ]
 }
