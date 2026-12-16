@@ -15,12 +15,8 @@ img{display:block}
 :focus-visible{outline:3px solid #8000ab;outline-offset:2px}
 header{background:#fbf0ff;border-bottom:1.263px solid #e2cdfe}
 nav{max-width:1280px;margin:auto;padding:0 32px;height:80px;display:flex;align-items:center;justify-content:space-between}
-.marca{position:relative;width:166px;height:33px;color:var(--roxo)}
-.marca img{position:absolute;transform:scaleY(-1)}
-.marca img:nth-child(1){width:25.181px;height:22.547px;top:4.82px}
-.marca img:nth-child(2){width:31.27px;height:26.962px;top:.41px;left:24.73px}
-.marca img:nth-child(3){width:36.35px;height:22.527px;top:4.82px;left:52.54px}
-.marca span{position:absolute;left:90px;line-height:33px;font-family:NTR,sans-serif;font-size:23.227px;font-weight:400}
+.marca{width:166px}
+.marca img{width:100%;height:auto}
 .conta{display:flex;align-items:center;gap:32px;color:#360072;font:400 16px/24px Mona,sans-serif;letter-spacing:0}
 .entrar{padding:8px 24px;border:1.263px solid #3600721a;background:#c1f25e;border-radius:99px;font-weight:600}
 main{width:min(1300px,calc(100% - 48px));margin:24px auto 32px}
@@ -150,4 +146,4 @@ aside>.painel,.selecao{padding:20px}
 }
 @media(max-width:1150px){.banner img{right:12px}.banner h1{font-size:32px;line-height:1.22}.banner p{max-width:calc(100% - 120px)}.mes span{gap:6px}}
 @media(max-width:850px){main{width:calc(100% - 32px)}.abertura{display:grid;padding-top:26px}.tipo{width:100%}.servicos{grid-template-columns:repeat(2,minmax(0,1fr))}.conteudo{display:flex;flex-direction:column}.conteudo>*{width:100%}.selecao{order:-1}}
-@media(max-width:560px){nav{height:64px;padding:0 16px}.conta{gap:12px;font-size:12px}.entrar{padding:5px 12px}.marca{transform:scale(.76);transform-origin:left center;width:128px}.abertura{padding-top:10px}.banner{padding:20px 16px}.banner h1{font-size:24px}.banner img{width:80px;height:auto;right:5px}.banner p{font-size:14px;max-width:calc(100% - 68px)}.servicos{padding:12px;gap:10px}.servico{height:auto;padding:12px;gap:10px}.rotulo b{font-size:14px}.etapas{padding:12px 6px;gap:6px}.etapas li{font-size:11px;gap:3px}.etapas li span{width:22px;height:22px}.etapas li>img{width:10px;margin:0}.perfil{gap:8px}.foto{width:58px;height:58px}.identidade{flex-wrap:wrap;gap:4px}.selecao{padding:14px}.profissional{padding:12px}.mes h3{font-size:16px}.mes span{gap:4px}.dias{gap:3px}.dias>*{height:38px}}
+@media(max-width:560px){nav{height:64px;padding:0 16px}.conta{gap:12px;font-size:12px}.entrar{padding:5px 12px}.marca{width:128px}.abertura{padding-top:10px}.banner{padding:20px 16px}.banner h1{font-size:24px}.banner img{width:80px;height:auto;right:5px}.banner p{font-size:14px;max-width:calc(100% - 68px)}.servicos{padding:12px;gap:10px}.servico{height:auto;padding:12px;gap:10px}.rotulo b{font-size:14px}.etapas{padding:12px 6px;gap:6px}.etapas li{font-size:11px;gap:3px}.etapas li span{width:22px;height:22px}.etapas li>img{width:10px;margin:0}.perfil{gap:8px}.foto{width:58px;height:58px}.identidade{flex-wrap:wrap;gap:4px}.selecao{padding:14px}.profissional{padding:12px}.mes h3{font-size:16px}.mes span{gap:4px}.dias{gap:3px}.dias>*{height:38px}}

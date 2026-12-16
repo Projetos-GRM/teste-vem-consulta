@@ -51,13 +51,15 @@ function camposAcesso(tela) {
 }
 
 function iniciarAcesso(fluxo, voltar, concluir) {
+  const avulso = !voltar;
+  let nome = '';
   let tela = 'verificar';
   let cpf = '';
   let concluido = false;
 
   function renderTela(focar = false) {
     const [titulo, descricao, acao, progresso] = telasAcesso[tela];
-    fluxo.innerHTML = `<div class="acesso acesso-${tela}">${etapas(1)}
+    fluxo.innerHTML = `<div class="acesso acesso-${tela}">${avulso ? '' : etapas(1)}
       <section class="painel painel-acesso" aria-labelledby="titulo-acesso">
         <form class="form-acesso" autocomplete="off">
           ${progresso ? `<progress value="${progresso}" max="3" aria-label="Progresso do cadastro"></progress>` : ''}
@@ -66,7 +68,7 @@ function iniciarAcesso(fluxo, voltar, concluir) {
           <p class="mensagem-acesso" role="status"></p>
           <div class="acoes-form-acesso">
             <button class="acao-acesso" type="submit" disabled>${acao}</button>
-            ${tela === 'verificar'
+            ${avulso && tela === 'verificar' ? '' : tela === 'verificar'
               ? `<a class="acao-acesso-secundaria" href="${location.pathname}" data-etapa="${voltar}">Voltar para o agendamento</a>`
               : '<button type="button" class="acao-acesso-secundaria" data-acesso="outro">Acessar com outro CPF</button>'}
           </div>
@@ -126,7 +128,9 @@ function iniciarAcesso(fluxo, voltar, concluir) {
         mensagem.textContent = 'Senha incorreta. Use a senha de demonstração.';
         return;
       }
+      if (tela === 'pessoal') nome = campos.nome.value.trim();
       if (tela === 'login' || tela === 'endereco') {
+        registrarConta(nome || 'Usuário de demonstração', cpf);
         concluido = true;
         if (campos.senha) campos.senha.value = '';
         concluir();

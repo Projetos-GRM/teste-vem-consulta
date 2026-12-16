@@ -1,5 +1,7 @@
 /* Estrutura comum às etapas */
 :root {
+  --titulo:clamp(18px,2.1vw,22px);
+  --controle:42px;
   --roxo:#7325ae;
   --texto:#291945;
   --sec:#5e576d;
@@ -7,33 +9,34 @@
   --lavanda:#f4edff;
   --sombra:0 5px 18px #38156008;
 }
-body { background:#fcfbff; font-size:16px; line-height:1.45; letter-spacing:0 }
+body { background:#fcfbff; font-size:14px; line-height:1.5; letter-spacing:0 }
 body[data-tela] header { background:white; border-color:#eee9f5 }
 nav,main { width:min(1100px,92%); padding:0 }
-main { margin:28px auto 56px }
+nav { height:68px }
+main { margin:22px auto 44px }
 .cabecalho-servico {
-  display:flex; align-items:center; gap:18px; padding:22px 28px;
-  border-radius:24px; background:var(--fundo); border:1px solid var(--borda);
+  display:flex; align-items:center; gap:14px; padding:16px 20px;
+  border-radius:18px; border:1px solid;
 }
-.cabecalho-servico img { background:var(--borda); width:64px; padding:13px; border-radius:21px }
-.cabecalho-servico h1 { font-size:clamp(24px,3vw,32px); letter-spacing:-.045em; line-height:1.2 }
-.cabecalho-servico p { color:var(--sec); margin-top:4px }
-.cabecalho-servico.cor0 { --acao:#b42332; --pressionado:#881723 }
-.cabecalho-servico.cor1 { --acao:#1958ae; --pressionado:#123f84 }
-.cabecalho-servico.cor2 { --acao:#076847; --pressionado:#044b34 }
+.cabecalho-servico .icone-servico { flex:none }
+.cabecalho-servico h1 { font-size:clamp(18px,1.8vw,20px); letter-spacing:-.025em; line-height:1.25 }
+.cabecalho-servico p { color:var(--texto-servico); margin-top:2px }
 .cabecalho-servico a {
   --brilho-hover:none; --brilho-pressionado:none;
-  margin-left:auto; text-align:center; border-radius:28px; color:var(--acao);
-  font-size:15px; font-weight:650; padding:12px 18px; background:white; box-shadow:var(--sombra);
+  margin-left:auto; text-align:center; border-radius:28px;
+  font-size:13px; font-weight:650; padding:9px 16px; box-shadow:var(--sombra);
+  color:var(--texto-servico); background:white;
 }
-.cabecalho-servico a:is(:hover,:focus-visible) { background:var(--borda); color:var(--pressionado) }
-.cabecalho-servico a:focus-visible { outline-color:var(--acao) }
-.cabecalho-servico a:active { background:var(--pressionado); color:white }
+.cabecalho-servico.cor0 a { background:var(--lima); color:var(--roxo-escuro) }
+.cabecalho-servico a:is(:hover,:focus-visible) { background:var(--texto-servico); color:white }
+.cabecalho-servico.cor0 a:is(:hover,:focus-visible) { background:white; color:var(--roxo-escuro) }
+.cabecalho-servico a:focus-visible { outline-color:var(--texto-servico) }
+.cabecalho-servico a:active { filter:brightness(.9) }
 #fluxo { margin-top:0 }
 .acesso:not(.acesso-verificar) { overflow:visible; box-shadow:none }
 #fluxo .etapas {
-  gap:18px; background:transparent; padding:24px 0;
-  border:0; box-shadow:none; color:#6b637a; font-size:15px;
+  gap:14px; background:transparent; padding:24px 0;
+  border:0; box-shadow:none; color:#6b637a; font-size:14px;
 }
 .etapas li { gap:10px; font-weight:600 }
 .etapas li>img { display:none }
@@ -45,16 +48,16 @@ main { margin:28px auto 56px }
 .painel { border:1px solid var(--linha); min-width:0 }
 .conteudo { margin:0; grid-template-columns:minmax(0,1fr) minmax(316px,32%); gap:22px }
 .conteudo aside { grid-area:1/2; gap:16px; min-width:0 }
-.conteudo .selecao { grid-area:1/1; padding:26px; gap:20px; grid-template-columns:minmax(0,1fr) }
-h2,h3 { letter-spacing:-.025em; line-height:1.25 }
+.conteudo .selecao { grid-area:1/1; padding:20px; gap:16px; grid-template-columns:minmax(0,1fr) }
+h2,h3 { font-size:16px; letter-spacing:-.025em; line-height:1.25 }
 .selecao h2,.triagem h2,.form-acesso h2,.texto-conclusao h2,.dialogo-acesso h2 {
-  font-size:clamp(23px,2.4vw,28px); line-height:1.2; font-weight:720; letter-spacing:-.04em; color:var(--texto);
+  font-size:var(--titulo); line-height:1.2; font-weight:700; letter-spacing:-.025em; color:var(--texto);
 }
-.selecao h2+p { font-size:15px }
+.selecao h2+p { font-size:14px }
 .selecao h2+p,.titulo-acesso p { margin-top:6px; color:var(--sec) }
 .buscar,.campos-acesso input:not([type=checkbox]),.campos-acesso select,.campo-cupom input,.detalhe-triagem textarea {
   background-color:#fcfbff; border:1px solid #d8d0e4; border-radius:14px;
-  min-height:50px; font-size:15px; color:var(--texto);
+  min-height:var(--controle); height:var(--controle); font-size:15px; color:var(--texto);
 }
 .buscar input,.codigo-pix { font-size:15px }
 .buscar input::placeholder,.campos-acesso input::placeholder,.campo-cupom input::placeholder,.detalhe-triagem textarea::placeholder { color:#746a80 }
@@ -64,38 +67,38 @@ h2,h3 { letter-spacing:-.025em; line-height:1.25 }
 .opcao + .opcao { border-top:1px solid #f1f3f7 }
 .opcao:focus-visible { outline-offset:-3px }
 .opcao {
-  height:auto; min-height:72px; border-radius:0; border:0; color:#18273c;
-  padding:13px 20px; --brilho-hover:none;
+  height:auto; min-height:64px; border-radius:0; border:0; color:#18273c;
+  padding:11px 16px; --brilho-hover:none;
 }
-.opcao b { font-size:16px; letter-spacing:-.02em }
+.opcao b { font-size:15px; letter-spacing:-.02em }
 .opcao small {
   display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
   overflow:hidden; font-size:14px; color:#64748b; font-weight:400; line-height:1.35;
 }
-.horarios p { color:var(--sec); font-size:15px; font-weight:400 }
+.horarios p { color:var(--sec); font-size:14px; font-weight:400 }
 .opcao .avancar {
-  width:36px; height:36px; flex:none; border-radius:50%; place-items:center;
+  width:30px; height:30px; flex:none; border-radius:50%; place-items:center;
   background:var(--lavanda); color:var(--roxo);
 }
 .opcao:hover,.opcao:focus-visible { background:#faf6ff; box-shadow:inset 0 0 0 1px #af8ddb }
 .opcao:hover .avancar { color:white; background:var(--roxo) }
-.resumo,.resumo-pedido { font-size:15px; gap:16px }
-.resumo h2,.resumo-pedido h2 { font-size:18px }
+.resumo,.resumo-pedido { font-size:14px; gap:12px }
+.resumo h2,.resumo-pedido h2 { font-size:16px }
 .resumo .total { display:flex; align-items:center; justify-content:space-between; color:var(--texto); font-weight:650 }
-.total b { font-size:23px }
+.total b { font-size:19px }
 .valores p { gap:6px; flex-wrap:wrap }
 .valores .desconto { color:#057353 }
-.campo-cupom button,.buscar-cep button { height:50px; font-weight:650 }
-.campo-cupom input { padding:10px }
+.campo-cupom button,.buscar-cep button { height:var(--controle); font-weight:600 }
+.campo-cupom input { padding:8px 10px }
 .campo-cupom { gap:12px; margin-top:16px }
 .campo-cupom button { padding-inline:12px }
 aside .voltar { padding:0; border:0; background:none; box-shadow:none }
-.voltar a { border:1px solid #ddcdee; background:white; border-radius:16px; font-size:15px }
+.voltar a { border:1px solid #ddcdee; background:white; border-radius:16px; font-size:14px }
 .resumo-pedido { background:#faf6ff; border-color:#e7d9fa }
-.profissional { gap:20px; padding:20px; border-radius:20px; border-color:var(--linha) }
-.foto,.retrato-pagamento { width:72px; height:72px; border-radius:50%; background:var(--lavanda) }
+.profissional { gap:16px; padding:16px; border-radius:20px; border-color:var(--linha) }
+.foto,.retrato-pagamento { width:60px; height:60px; border-radius:50%; background:var(--lavanda) }
 .identidade { flex-wrap:wrap; gap:8px }
-.bio p,.experiencia-profissional { font-size:15px }
+.bio p,.experiencia-profissional { font-size:14px }
 .bio .area-profissional { color:var(--roxo); font-size:14px }
 .mes { flex-wrap:wrap }
 .mes span { font-size:14px }
@@ -104,7 +107,7 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
 .dias { --cor-dia:var(--roxo); --fundo-dia:#f0e6ff }
 .dias button { padding:0; border-radius:12px }
 .dias button::after { display:none }
-.horas button { border:1px solid #dac6f4; color:var(--roxo); font-weight:650; font-size:15px; box-shadow:none }
+.horas button { border:1px solid #dac6f4; color:var(--roxo); font-weight:650; font-size:14px; box-shadow:none }
 .horas button:hover { background:var(--lavanda) }
 @container (min-width:550px) {
   .agenda { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) }
@@ -117,22 +120,22 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
 
 /* Triagem e identificação */
 #fluxo .painel-acesso,.painel-triagem,.conclusao-consulta {
-  width:min(100%,630px); margin:0 auto; padding:36px 42px; border-radius:26px; box-shadow:var(--sombra);
+  width:min(100%,540px); margin:0 auto; padding:26px 30px; border-radius:20px; box-shadow:var(--sombra);
 }
-.form-acesso,.triagem { width:100%; gap:22px }
+.form-acesso,.triagem { width:100%; gap:16px }
 .etiqueta-triagem,.revisao-triagem .etiqueta-triagem {
-  font-size:15px; color:#a92836; font-weight:700; text-transform:none; letter-spacing:0; margin:0;
+  font-size:14px; color:#a92836; font-weight:700; text-transform:none; letter-spacing:0; margin:0;
 }
 .etiqueta-triagem span { background:#ffe5e7 }
 .acoes-triagem button,.revisao-triagem .acoes-triagem button {
-  min-height:54px; border:1px solid #dbc9ee; color:var(--roxo); font-size:16px; font-weight:680;
+  min-height:var(--controle); border:1px solid #dbc9ee; color:var(--roxo); font-size:15px; font-weight:680;
 }
 .acoes-triagem .botao-triagem,.revisao-triagem .acoes-triagem .botao-triagem,.acao-acesso,.campo-cupom button[type=submit] {
   border:0; background:var(--roxo); color:white; font-weight:680; border-radius:15px;
 }
 .triagem[data-etapa] .acoes-triagem .botao-triagem { box-shadow:none }
 .acoes-triagem [data-acao=sim],.acoes-triagem [data-acao=nao] {
-  border:1px solid #d9c8ec; background:var(--lavanda); color:var(--roxo); font-size:18px;
+  border:1px solid #d9c8ec; background:var(--lavanda); color:var(--roxo); font-size:15px;
 }
 .acoes-triagem button:is([data-acao=sim],[data-acao=nao]):hover { background:#e9dbfb }
 .pular-triagem,.acao-acesso-secundaria,.link-acesso { color:var(--roxo); font-weight:620 }
@@ -141,27 +144,46 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
 .campos-acesso input:not([type=checkbox]),.campos-acesso select { font-weight:450 }
 .termos-acesso input { width:20px; height:20px; flex:none }
 .acao-acesso:disabled { background:#eeeaf3; color:#6c6379 }
-.acao-acesso-secundaria { min-height:46px; padding:10px }
+.acao-acesso-secundaria { min-height:var(--controle); padding:10px }
 .dialogo-acesso { width:min(460px,92%); padding:28px; line-height:1.55 }
 .dialogo-acesso::backdrop { background:#24153f70; backdrop-filter:blur(3px) }
 .dialogo-acesso .acao-acesso { width:100% }
 .dialogo-acesso ul { padding-left:18px }
 
 /* Pagamento e confirmação */
-.metodos-pagamento button,.cartoes-pagamento button { gap:12px; padding:16px 14px; border-color:#ded6eb }
-.metodos-pagamento b { font-size:16px }
+.metodos-pagamento button,.cartoes-pagamento button { gap:12px; padding:12px; border-color:#ded6eb }
+.metodos-pagamento b { font-size:15px }
 .metodos-pagamento button[aria-pressed=true],.cartoes-pagamento button[aria-pressed=true] { background:var(--lavanda); border-color:var(--roxo) }
 .campos-parcela { gap:10px }
 .painel-pix { gap:18px; padding:20px 14px; border-radius:20px; background:#f6fbfa }
 .qr-pix { max-width:100%; height:auto; margin:0 }
 .copiar-pix button { background:white; font-weight:650; padding:10px }
 .conclusao-consulta { gap:20px }
-.marca-conclusao { width:80px; height:80px; background:#cdf590 }
-.texto-conclusao p { font-size:16px }
+.marca-conclusao { width:64px; height:64px; background:#cdf590 }
+.texto-conclusao p { font-size:15px }
 .perfil-conclusao { background:var(--lavanda); border:0 }
 .perfil-conclusao small { color:var(--roxo) }
 .detalhes-conclusao { background:#fbfaff; border-color:var(--linha) }
-.conclusao-consulta>.acao-acesso { font-weight:650; min-height:52px }
+.conclusao-consulta>.acao-acesso { font-weight:650; min-height:var(--controle) }
+.etapas li span { width:28px; height:28px }
+.acao-acesso,.voltar a { min-height:var(--controle); padding:9px 14px; border-radius:12px }
+.voltar a { height:auto }
+.campos-acesso { gap:14px }
+.campos-acesso label { font-size:14px }
+.detalhe-triagem textarea { height:auto; min-height:108px }
+.triagem .pular-triagem { font-size:14px }
+.triagem .etiqueta-triagem { color:#8000ab; font-size:13px }
+.triagem .etiqueta-triagem span { width:32px; height:32px; border-radius:10px; background:var(--lavanda) }
+.triagem .etiqueta-triagem img { filter:brightness(0) saturate(100%) invert(15%) sepia(91%) saturate(4678%) hue-rotate(277deg) }
+.detalhes-conclusao { font-size:14px; line-height:1.45; gap:12px }
+.marca-conclusao img { width:36px; height:36px }
+.metodos-pagamento small,.cartoes-pagamento small { font-size:13px }
+.retrato-iniciais,.foto { font-size:17px }
+@media(max-width:780px) {
+  :root { --controle:44px }
+  nav { height:60px }
+  .ajuda { min-height:44px }
+}
 @media(max-width:1050px) {
   .metodos-pagamento { grid-template-columns:1fr }
   .conteudo .selecao { padding:20px }
@@ -172,17 +194,14 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
   .conteudo .selecao { order:-1 }
   .conteudo aside { gap:12px }
   .cabecalho-servico { padding:18px; gap:14px }
-  .cabecalho-servico img { width:54px; padding:11px }
-  .cabecalho-servico a { font-size:14px }
   main { margin-top:18px }
 }
 @media(max-width:620px) {
-  .cabecalho-servico { display:grid; grid-template-columns:auto 1fr; gap:0 12px; padding:16px 16px 6px; border-radius:20px }
-  .cabecalho-servico img { width:46px; padding:9px; border-radius:15px }
-  .cabecalho-servico h1 { font-size:21px }
-  .cabecalho-servico p { font-size:14px }
-  .cabecalho-servico a { grid-column:2; justify-self:start; margin-left:-10px; padding:10px; text-align:left; background:none; box-shadow:none }
-  #fluxo .etapas { justify-content:space-around; padding:20px 0; gap:0; font-size:13px }
+  .cabecalho-servico { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; padding:14px; border-radius:16px }
+  .cabecalho-servico a { grid-column:2; margin:4px 0 0; justify-self:start; padding:10px 14px; min-height:40px }
+  .cabecalho-servico h1 { font-size:17px }
+  .cabecalho-servico p { font-size:13px }
+  #fluxo .etapas { justify-content:space-around; padding:16px 0; gap:0; font-size:13px }
   .etapas li { position:relative; flex:1; flex-direction:column; gap:6px }
   .etapas li span { width:30px; height:30px }
   .etapas li+li::before { position:absolute; top:14px; width:calc(100% - 54px); right:calc(50% + 27px); margin:0 }
@@ -207,7 +226,7 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
   .resumo-pedido dl>div { flex-wrap:wrap }
 }
 @media(max-width:380px) {
-  .marca { width:110px; transform:scale(.65) }
+  .marca { width:110px }
   .etapas li { font-size:12px }
   .campos-acesso .linha-acesso,.revisao-triagem .acoes-triagem { grid-template-columns:1fr }
   .dias,.semana { gap:2px }
@@ -217,13 +236,13 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
 @media(max-width:850px) {
   .total-movel {
     display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-    gap:4px; padding:4px 12px; background:var(--lavanda); border-radius:14px; font-size:15px;
+    gap:4px; padding:4px 12px; background:var(--lavanda); border-radius:14px; font-size:14px;
   }
   .total-movel button { color:var(--roxo); font-weight:650; min-height:44px; text-decoration:underline; padding:0 }
   .resumo-pedido { scroll-margin-top:16px }
 }
 
 @media(min-width:851px) {
-  #fluxo .etapas { padding-block:44px }
+  #fluxo .etapas { padding-block:30px }
   [data-tela=especialidade] aside { position:sticky; top:16px }
 }

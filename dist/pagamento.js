@@ -41,14 +41,6 @@ function resumoPagamento(consulta) {
     <div class="resumo-consulta-profissional">${retratoPagamento(consulta)}<div><h3>${consulta.nome}</h3><p>Perfil demonstrativo</p></div></div></a>`;
 }
 
-function atualizarBotaoPainel(rota) {
-  const conta = document.querySelector('.conta');
-  const mostrar = rota === 'pagamento' || rota === 'conclusao';
-  conta.querySelector('.entrar').innerHTML = mostrar
-    ? '<button type="button" data-abrir-consultas>Ir para o painel</button>'
-    : 'Entrar';
-}
-
 function renderizarPagamentoOuConclusao(rota, id) {
   const servico = servicosPagamento.includes(id) ? id : 'agendamento';
   const fluxo = document.querySelector('#fluxo');

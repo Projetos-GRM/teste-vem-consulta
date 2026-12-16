@@ -11,27 +11,37 @@ const icone = (id, tamanho) => `<img alt="" src="assets/${id}.svg" width="${tama
 const setaAgendamento = () => `<span class="seta seta-agendamento">${icone('a4da0',16)}${icone('ee4cb',16)}</span>`;
 const limpar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
+function iconeServico(indice) {
+  const cerebro = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>
+  </svg>`;
+  return `<span class="icone-servico" aria-hidden="true">${indice === 2 ? cerebro : ''}</span>`;
+}
+
 function tipoAtendimento(indice) {
   const [nome, descricao] = servicos[indice];
   return `<div class="cabecalho-servico cor${indice}">
-    <img src="assets/${servicosPagamento[indice]}.svg" alt="">
+    ${iconeServico(indice)}
     <div><h1>${nome}</h1><p>${descricao}</p></div>
     <a href="/">Trocar atendimento</a>
   </div>`;
 }
 function inicio() {
   const opcoes = [
-    ['pronto-atendimento', '3f96e', 'Pronto atendimento', 'Fale com um médico agora, sem precisar agendar.', 'Falar com médico'],
-    ['agendamento', '894c5', 'Agendar consulta', 'Escolha a especialidade, o dia e o horário da consulta.', 'Marcar consulta'],
-    ['telepsicologia', '2f70d', 'Consulta com psicólogo', 'Converse com um psicólogo online no horário que escolher.', 'Marcar sessão']
+    ['pronto-atendimento', 'Pronto atendimento', 'Médico disponível pra te atender agora'],
+    ['agendamento', 'Agendar consulta', 'Agende seu atendimento em poucos cliques'],
+    ['telepsicologia', 'Consulta com psicólogo', 'Encontre apoio emocional sem sair de casa']
   ];
   return `<section aria-labelledby="orientacao">
     <h2 id="orientacao">Escolha o tipo de atendimento</h2>
-    <div class="escolhas">${opcoes.map(([rota, simbolo, titulo, texto, acao], indice) => `
+    <div class="escolhas">${opcoes.map(([rota, titulo, texto], indice) => `
       <a class="escolha cor${indice}" href="/${rota}">
-        <img src="assets/${simbolo}.svg" alt="">
-        <div><h3>${titulo}</h3><p>${texto}</p></div>
-        <span>${acao}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        <div class="topo-escolha">
+          ${iconeServico(indice)}
+          ${indice === 0 ? '<span class="disponivel">Online 24h</span>' : ''}
+          <span class="seta-servico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </div>
+        <h3>${titulo}</h3><p>${texto}</p>
       </a>`).join('')}</div></section>`;
 }
 function etapas(atual = 0) {
@@ -242,7 +252,7 @@ function renderizar() {
   history.replaceState({ etapa }, '');
   const [rota, especialidadeId] = etapa.split('/');
   const id = ['acesso', 'pagamento', 'conclusao'].includes(rota) ? servicoAtual : especialidadeId;
-  atualizarBotaoPainel(rota);
+
   if (rota === 'pagamento' || rota === 'conclusao') {
     renderizarPagamentoOuConclusao(rota, id);
     return;
@@ -252,9 +262,21 @@ function renderizar() {
     document.title = 'Acesso | Vem Consulta';
     document.body.dataset.tela = 'acesso';
     document.querySelector('#tipo').innerHTML = tipoAtendimento(servicosPagamento.indexOf(servico));
-    iniciarAcesso(document.querySelector('#fluxo'), consultaEmPagamento.voltar, () => {
-      irParaEtapa('pagamento');
-    });
+    const fluxo = document.querySelector('#fluxo');
+    const continuar = () => irParaEtapa('pagamento');
+    const login = () => iniciarAcesso(fluxo, consultaEmPagamento.voltar, continuar);
+    const conta = contaAtual();
+    if (!conta) login();
+    else {
+      fluxo.innerHTML = `${etapas(1)}<section class="painel painel-acesso">
+        <div class="form-acesso"><h2>Confirme sua conta</h2><p></p>
+        <button class="acao-acesso">Continuar para pagamento</button>
+        <button class="acao-acesso-secundaria">Acessar com outro CPF</button>
+        <a class="link-acesso" data-etapa="${consultaEmPagamento.voltar}">Voltar para o agendamento</a></div></section>`;
+      fluxo.querySelector('p').textContent = `${conta.nome} · CPF final ${conta.final}`;
+      fluxo.querySelector('.acao-acesso').onclick = continuar;
+      fluxo.querySelector('.acao-acesso-secundaria').onclick = login;
+    }
     return;
   }
   const pronto = rota === 'pronto-atendimento';
