@@ -18,17 +18,17 @@ function iconeServico(indice) {
   return `<span class="icone-servico" aria-hidden="true">${indice === 2 ? cerebro : ''}</span>`;
 }
 
-function tipoAtendimento(indice) {
+function tipoAtendimento(indice, permitirTroca = true) {
   const [nome, descricao] = servicos[indice];
   return `<div class="cabecalho-servico cor${indice}">
     ${iconeServico(indice)}
     <div><h1>${nome}</h1><p>${descricao}</p></div>
-    <a href="/" aria-label="Trocar atendimento" title="Trocar atendimento">
+    ${permitirTroca ? `<a href="/" aria-label="Trocar atendimento" title="Trocar atendimento">
       <span>Trocar atendimento</span>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7 7h14m-4-4 4 4-4 4M17 17H3m4-4-4 4 4 4"/>
       </svg>
-    </a>
+    </a>` : ''}
   </div>`;
 }
 function inicio() {
@@ -50,7 +50,8 @@ function inicio() {
       </a>`).join('')}</div></section>`;
 }
 function etapas(atual = 0) {
-  return '<ol class="etapas" aria-label="Progresso">' + ['Agendamento','Acesso','Pagamento'].map((nome,i) =>
+  const primeiraEtapa = location.pathname.split('/')[1] === 'pronto-atendimento' ? 'Triagem' : 'Agendamento';
+  return '<ol class="etapas" aria-label="Progresso">' + [primeiraEtapa, 'Acesso', 'Pagamento'].map((nome,i) =>
     `<li ${i === atual ? 'aria-current="step"' : i < atual ? 'class="etapa-concluida"' : ''}>${i ? icone('b87e8',16) : ''}<span>${i < atual ? icone('f39dc',16) : i+1}</span>${nome}</li>`
   ).join('') + '</ol>';
 }
@@ -237,7 +238,10 @@ function vincularCupom(form, aoAtualizar = () => {}) {
   });
   remover.addEventListener('click', () => atualizarCupom(false));
 }
+let transicaoAutomatica;
+
 function renderizar() {
+  clearTimeout(transicaoAutomatica);
   observadorLista?.disconnect();
   observadorLista = undefined;
   const servicoAtual = location.pathname.split('/')[1];
@@ -273,14 +277,9 @@ function renderizar() {
     const conta = contaAtual();
     if (!conta) login();
     else {
-      fluxo.innerHTML = `${etapas(1)}<section class="painel painel-acesso">
-        <div class="form-acesso"><h2>Confirme sua conta</h2><p></p>
-        <button class="acao-acesso">Continuar para pagamento</button>
-        <button class="acao-acesso-secundaria">Acessar com outro CPF</button>
-        <a class="link-acesso" data-etapa="${consultaEmPagamento.voltar}">Voltar para o agendamento</a></div></section>`;
-      fluxo.querySelector('p').textContent = `${conta.nome} · CPF final ${conta.final}`;
-      fluxo.querySelector('.acao-acesso').onclick = continuar;
-      fluxo.querySelector('.acao-acesso-secundaria').onclick = login;
+      fluxo.innerHTML = `${etapas(1)}<section class="painel painel-acesso carregando-acesso" role="status">
+        <span aria-hidden="true"></span>Preparando o pagamento…</section>`;
+      transicaoAutomatica = setTimeout(() => irParaEtapa('pagamento', true), 1000);
     }
     return;
   }

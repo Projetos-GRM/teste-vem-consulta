@@ -46,7 +46,7 @@ function renderizarPagamentoOuConclusao(rota, id) {
   const fluxo = document.querySelector('#fluxo');
   document.body.dataset.tela = rota;
   document.title = `${rota === 'pagamento' ? 'Pagamento' : 'Consulta confirmada'} | Vem Consulta`;
-  document.querySelector('#tipo').innerHTML = tipoAtendimento(servicosPagamento.indexOf(servico));
+  document.querySelector('#tipo').innerHTML = tipoAtendimento(servicosPagamento.indexOf(servico), rota === 'pagamento');
   if (rota === 'conclusao') {
     renderizarConclusao(fluxo, ultimaConsultaPaga);
     return;
@@ -243,6 +243,7 @@ function telaPix() {
 }
 
 function renderizarConclusao(fluxo, consulta) {
+  if (consulta.etapaPronto) return renderizarProntoPago(fluxo, consulta);
   const titulo = consulta.triagem ? 'Pronto atendimento confirmado!' : 'Consulta confirmada!';
   const itens = consulta.triagem ? [['Tipo', 'Pronto Atendimento']] : [
     ['Especialidade', consulta.area], ['Data', dataConsulta(consulta)], ['Horário', consulta.hora]
@@ -251,16 +252,63 @@ function renderizarConclusao(fluxo, consulta) {
   fluxo.innerHTML = `<section class="painel conclusao-consulta" aria-labelledby="titulo-conclusao">
     <div class="marca-conclusao">${icone('62e0f', 49)}</div>
     <div class="texto-conclusao"><h2 id="titulo-conclusao">${titulo}</h2>
-    <p>${consulta.triagem ? 'Sua solicitação de pronto atendimento foi confirmada na demonstração.' :
+    <p>${consulta.triagem ? 'Aguarde enquanto estamos confirmando sua posição na fila.' :
       `Sua consulta com <b>${consulta.nome}</b> foi agendada na demonstração.`}</p></div>
     <div class="perfil-conclusao">${consulta.triagem ? icone('156b8', 40) : retratoPagamento(consulta)}
     <div><small>${consulta.triagem ? 'Pronto Atendimento' : consulta.area}</small>
       <h3>${consulta.triagem ? 'Atendimento imediato' : consulta.nome}</h3>
-      <p>${consulta.triagem ? 'Solicitação simulada' : `${dataConsulta(consulta)} às ${consulta.hora}`}</p></div></div>
+      ${consulta.triagem ? '' : `<p>${dataConsulta(consulta)} às ${consulta.hora}</p>`}</div></div>
     <dl class="detalhes-conclusao">${itens.map(([rotulo, valor], i) =>
       `${i ? '<img class="linha-fina" src="assets/02579.svg" alt="">' : ''}<div><dt>${rotulo}</dt><dd>${valor}</dd></div>`).join('')}</dl>
-    <button class="acao-acesso" type="button" data-abrir-consultas>Ir para minhas consultas</button>
+    ${consulta.triagem
+      ? '<span class="carregando-fila" role="progressbar" aria-label="Confirmando sua posição na fila"></span>'
+      : '<button class="acao-acesso" type="button" data-abrir-consultas>Ir para minhas consultas</button>'}
   </section>`;
+  if (consulta.triagem) {
+    transicaoAutomatica = setTimeout(() => {
+      consulta.etapaPronto = 'fila';
+      atualizarPagina();
+    }, 3500);
+  }
+}
+
+function renderizarProntoPago(fluxo, consulta) {
+  function avancar(etapa) {
+    consulta.etapaPronto = etapa;
+    atualizarPagina();
+  }
+
+  if (['fila', 'tcle', 'aguardando-aceite'].includes(consulta.etapaPronto)) {
+    document.title = 'Fila de atendimento | Vem Consulta';
+    fluxo.innerHTML = `<section class="painel conclusao-consulta fila-atendimento" aria-labelledby="titulo-fila">
+      <div class="texto-conclusao" role="status">
+        <h2 id="titulo-fila">Você está na fila de atendimento</h2>
+        <p>Logo você será atendido</p>
+      </div>
+      <div class="posicao-fila" aria-label="Sua posição na fila é 1" role="img">
+        <strong>#1</strong><span>Sua posição</span>
+      </div>
+      <button type="button">Cancelar</button>
+    </section>`;
+    fluxo.querySelector('button').onclick = () => {
+      consulta.etapaPronto = 'cancelado';
+      irParaEtapa('inicio');
+    };
+    // Simula a chamada do próximo paciente na demonstração.
+    if (consulta.etapaPronto === 'fila') {
+      transicaoAutomatica = setTimeout(() => avancar('tcle'), 10000);
+    } else {
+      mostrarTermo(fluxo, consulta, avancar);
+    }
+    return;
+  }
+
+  if (consulta.etapaPronto === 'cancelado') {
+    fluxo.innerHTML = '<section class="painel conclusao-consulta"><h2>Você saiu da fila de atendimento</h2><a data-etapa="inicio">Voltar ao início</a></section>';
+    return;
+  }
+
+  mostrarSala(fluxo, consulta, avancar);
 }
 
 document.addEventListener('click', evento => {
