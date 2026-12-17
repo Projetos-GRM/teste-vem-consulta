@@ -56,6 +56,9 @@ function etapas(atual = 0) {
   ).join('') + '</ol>';
 }
 function resumo(medico, especialidade, telepsicologia = false, pagamento) {
+  const textoVoltar = pagamento
+    ? (pagamento.voltar === 'pronto-atendimento' ? 'Voltar para triagem' : 'Voltar para agendamento')
+    : (telepsicologia ? 'Voltar para tipo' : 'Voltar');
   const desconto = aplicado;
   return `<aside>
     ${pagamento ? pagamento.resumo : medico ? `<a class="painel especialidade-atual cartao-agendamento" data-etapa="${telepsicologia ? 'telepsicologia' : 'especialidade'}">${especialidade}${setaAgendamento()}</a>` : ''}
@@ -74,7 +77,7 @@ function resumo(medico, especialidade, telepsicologia = false, pagamento) {
       <img class="linha-fina" src="assets/29454.svg" alt="">
       <div class="total">Valor total<b>${desconto ? 'R$ 89,90' : 'R$ 109,90'}</b></div>
     </section>
-    <div class="painel voltar"><a data-etapa="${pagamento ? pagamento.voltar : medico && !telepsicologia ? 'especialidade' : 'inicio'}">${icone('a5395',14)}${pagamento ? 'Voltar para agendamento' : telepsicologia ? 'Voltar para tipo' : 'Voltar'}</a></div>
+    <div class="painel voltar"><a data-etapa="${pagamento ? pagamento.voltar : medico && !telepsicologia ? 'especialidade' : 'inicio'}">${icone('a5395',14)}${textoVoltar}</a></div>
   </aside>`;
 }
 function opcoesEspecialidades(lote, rota) {

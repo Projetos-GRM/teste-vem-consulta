@@ -1,5 +1,4 @@
 const servicosPagamento = ['pronto-atendimento', 'agendamento', 'telepsicologia'];
-const consultasDemo = [];
 const codigoPixDemo = 'VEMCONSULTA-PIX-DEMO-SEM-VALOR';
 const cartoesDemo = [
   { id: 'visa', final: '4242', validade: '12/2028', bandeira: 'Visa' },
@@ -54,6 +53,41 @@ function renderizarPagamentoOuConclusao(rota, id) {
   iniciarPagamento(fluxo, consultaEmPagamento);
 }
 
+const pagamentoMovel = matchMedia('(max-width: 850px)');
+function posicionarResumoPagamento() {
+  const painel = document.querySelector('#fluxo .painel-pagamento');
+  if (!painel) return;
+  const conteudo = painel.parentElement;
+  const pedido = conteudo.querySelector('.resumo-pedido');
+  if (pagamentoMovel.matches) {
+    painel.before(pedido);
+  } else {
+    conteudo.querySelector('.folha-resumo[open]')?.close();
+    conteudo.querySelector('aside').prepend(pedido);
+  }
+}
+pagamentoMovel.addEventListener('change', posicionarResumoPagamento);
+
+function abrirResumoMovel(fluxo) {
+  const lateral = fluxo.querySelector('.conteudo > aside');
+  if (!lateral || !pagamentoMovel.matches) return;
+  const folha = document.createElement('dialog');
+  folha.className = 'folha-resumo';
+  folha.setAttribute('aria-labelledby', 'titulo-resumo');
+  folha.innerHTML = `<div class="topo-resumo">
+    <h2 id="titulo-resumo">Valores e cupom</h2>
+    <button type="button" autofocus aria-label="Fechar valores e cupom">×</button>
+  </div>`;
+  lateral.before(folha);
+  folha.append(lateral);
+  folha.querySelector('button').onclick = () => folha.close();
+  folha.onclick = evento => {
+    if (evento.target === folha && evento.clientY < folha.getBoundingClientRect().top) folha.close();
+  };
+  folha.onclose = () => folha.replaceWith(lateral);
+  folha.showModal();
+}
+
 function iniciarPagamento(fluxo, consulta) {
   let metodo = '';
   let cartaoSelecionado = '';
@@ -70,6 +104,7 @@ function iniciarPagamento(fluxo, consulta) {
     campo.textContent = consulta.triagem[campo.dataset.triagemPagamento];
   });
   const painel = fluxo.querySelector('.painel-pagamento');
+  posicionarResumoPagamento();
   vincularCupom(fluxo.querySelector('#form-cupom'), () => {
     preencherParcelas(painel.querySelector('[name="parcelas"]'));
     painel.querySelector('.total-movel strong').textContent = moedaConsulta(precoConsulta());
@@ -93,7 +128,7 @@ function iniciarPagamento(fluxo, consulta) {
     painel.innerHTML = `<div><h2 id="titulo-pagamento" tabindex="-1">${novoCartao ? 'Cadastrar novo cartão' : 'Pagamento'}</h2>
       <p>${mensagem}</p></div>
       <div class="total-movel"><span aria-live="polite">Total <strong>${moedaConsulta(precoConsulta())}</strong></span>
-        <button type="button" data-pagamento="resumo">Resumo e cupom</button>
+        <button type="button" data-pagamento="resumo" aria-haspopup="dialog">Valores e cupom</button>
       </div>
       ${novoCartao ? formularioCartao() : `<div class="metodos-pagamento" role="group" aria-label="Forma de pagamento">
         <button type="button" data-metodo="cartao" aria-pressed="${metodo === 'cartao'}">
@@ -111,7 +146,6 @@ function iniciarPagamento(fluxo, consulta) {
     if (enviando) return;
     enviando = true;
     ultimaConsultaPaga = { ...consulta, modo, parcelas, valor: precoConsulta() };
-    consultasDemo.push(ultimaConsultaPaga);
     consultaEmPagamento = undefined;
     irParaEtapa('conclusao', true);
   }
@@ -119,10 +153,7 @@ function iniciarPagamento(fluxo, consulta) {
   painel.addEventListener('click', async evento => {
     const alvo = evento.target.closest('button');
     if (alvo?.dataset.pagamento === 'resumo') {
-      const resumoPedido = fluxo.querySelector('.resumo-pedido');
-      resumoPedido.tabIndex = -1;
-      resumoPedido.focus({ preventScroll: true });
-      resumoPedido.scrollIntoView({ block: 'start' });
+      abrirResumoMovel(fluxo);
       return;
     }
     if (!alvo) return;
@@ -317,9 +348,7 @@ document.addEventListener('click', evento => {
   dialogo.className = 'dialogo-acesso';
   dialogo.setAttribute('aria-labelledby', 'titulo-minhas-consultas');
   dialogo.innerHTML = `<h2 id="titulo-minhas-consultas">Minhas consultas</h2>
-    ${consultasDemo.length ? `<ul>${consultasDemo.map(item =>
-      `<li>${item.triagem ? 'Pronto Atendimento' : `${item.nome} · ${dataConsulta(item)} às ${item.hora}`} · ${moedaConsulta(item.valor)}</li>`).join('')}</ul>`
-      : '<p>Nenhuma consulta confirmada nesta demonstração.</p>'}
+    <p>A tela “Minhas consultas” ainda não foi construída.</p>
     <form method="dialog"><button class="acao-acesso">Fechar</button></form>`;
   document.body.append(dialogo);
   dialogo.addEventListener('close', () => dialogo.remove(), { once: true });
