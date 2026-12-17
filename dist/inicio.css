@@ -130,10 +130,46 @@ main:focus { outline:none }
   .acessar-desktop,.conta .entrar { display:none }
   .perfil-mobile { display:grid; place-items:center; min-height:44px; width:44px; padding:0; background:#f4edff }
   header nav { gap:8px }
-  .conta { margin-left:auto }
+  header .conta { display:none }
+  header .abrir-menu { display:grid }
   #login-conta { padding:16px }
 }
-@media(max-width:350px) {
-  .conta .ajuda { font-size:0; padding:10px }
-  .conta .ajuda svg { margin:0 }
+
+.abrir-menu { display:none }
+.abrir-menu,.topo-lateral button {
+  width:44px; height:44px; place-items:center; padding:0; border-radius:50%;
+  color:#63009a; background:#f4edff;
+}
+html:has(#menu-lateral[open]) { overflow:hidden }
+#menu-lateral {
+  margin:0; padding:0; width:min(86vw,340px); max-width:none;
+  height:100vh; height:100dvh; max-height:none; border:0;
+  background:white; color:#291945; overflow:hidden;
+  border-radius:0 22px 22px 0; box-shadow:8px 0 36px #29194526;
+}
+#menu-lateral[open] { display:flex; flex-direction:column }
+#menu-lateral::backdrop { background:#20113366 }
+.topo-lateral {
+  display:flex; align-items:center; justify-content:space-between; flex:none;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px 20px;
+  border-bottom:1px solid #eee9f5;
+}
+.topo-lateral .marca { width:min(148px,48vw) }
+.topo-lateral button { display:grid; font-size:24px }
+.links-laterais { flex:1; overflow:auto; padding:14px 12px }
+.links-laterais a {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:16px 14px; border-radius:14px; font-size:15px; font-weight:600;
+}
+.links-laterais a::after {
+  content:""; width:7px; height:7px; border:solid currentColor;
+  border-width:2px 2px 0 0; transform:rotate(45deg);
+}
+.links-laterais a:is(:hover,:focus-visible,[aria-current]) { background:#f4edff; color:#73009b }
+.rodape-lateral { flex:none; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); border-top:1px solid #eee9f5 }
+.rodape-lateral .ajuda { justify-content:center; min-height:46px }
+.rodape-lateral .ajuda span { display:inline }
+@media(prefers-reduced-motion:no-preference) {
+  #menu-lateral[open] { animation:abrir-lateral .2s ease-out }
+  @keyframes abrir-lateral { from { transform:translateX(-100%) } }
 }

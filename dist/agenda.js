@@ -23,7 +23,12 @@ function tipoAtendimento(indice) {
   return `<div class="cabecalho-servico cor${indice}">
     ${iconeServico(indice)}
     <div><h1>${nome}</h1><p>${descricao}</p></div>
-    <a href="/">Trocar atendimento</a>
+    <a href="/" aria-label="Trocar atendimento" title="Trocar atendimento">
+      <span>Trocar atendimento</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 7h14m-4-4 4 4-4 4M17 17H3m4-4-4 4 4 4"/>
+      </svg>
+    </a>
   </div>`;
 }
 function inicio() {

@@ -27,6 +27,7 @@ main { margin:22px auto 44px }
   font-size:13px; font-weight:650; padding:9px 16px; box-shadow:var(--sombra);
   color:var(--texto-servico); background:white;
 }
+.cabecalho-servico a svg { display:none }
 .cabecalho-servico.cor0 a { background:var(--lima); color:var(--roxo-escuro) }
 .cabecalho-servico a:is(:hover,:focus-visible) { background:var(--texto-servico); color:white }
 .cabecalho-servico.cor0 a:is(:hover,:focus-visible) { background:white; color:var(--roxo-escuro) }
@@ -180,6 +181,14 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
 .metodos-pagamento small,.cartoes-pagamento small { font-size:13px }
 .retrato-iniciais,.foto { font-size:17px }
 @media(max-width:780px) {
+  .cabecalho-servico a {
+    position:relative; display:grid; place-items:center; flex:none;
+    width:36px; height:36px; padding:0; border-radius:50%;
+  }
+  /* Mantém a área de toque em 44px. */
+  .cabecalho-servico a::after { content:""; position:absolute; inset:-4px }
+  .cabecalho-servico a span { display:none }
+  .cabecalho-servico a svg { display:block; width:18px; height:18px }
   :root { --controle:44px }
   nav { height:60px }
   .ajuda { min-height:44px }
@@ -197,8 +206,7 @@ aside .voltar { padding:0; border:0; background:none; box-shadow:none }
   main { margin-top:18px }
 }
 @media(max-width:620px) {
-  .cabecalho-servico { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; padding:14px; border-radius:16px }
-  .cabecalho-servico a { grid-column:2; margin:4px 0 0; justify-self:start; padding:10px 14px; min-height:40px }
+  .cabecalho-servico { gap:10px; padding:14px; border-radius:16px }
   .cabecalho-servico h1 { font-size:17px }
   .cabecalho-servico p { font-size:13px }
   #fluxo .etapas { justify-content:space-around; padding:16px 0; gap:0; font-size:13px }
